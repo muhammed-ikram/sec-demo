@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IRCTC Train Search (Clone)</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #333;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: #003366;
+      color: white;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .navbar h1 {
+      margin: 0;
+      font-size: 20px;
+    }
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 14px;
+    }
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #003366;
+    }
+
+    /* Search Form */
+    .search-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+    }
+    .search-form label {
+      font-weight: bold;
+      font-size: 14px;
+    }
+    .search-form input, .search-form select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .btn {
+      background: #003366;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .btn:hover {
+      background: #00509e;
+    }
+
+    /* Results Table */
+    .results {
+      margin-top: 30px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background: #003366;
+      color: white;
+    }
+    tr:hover {
+      background: #f1f1f1;
+    }
+
+    @media (max-width: 700px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links {
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <h1>IRCTC Clone</h1>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Trains</a>
+      <a href="#">Login</a>
+      <a href="#">Help</a>
+    </div>
+  </div>
+
+  <!-- Container -->
+  <div class="container">
+    <h2>Train Search</h2>
+    <form class="search-form">
+      <div>
+        <label for="from">From</label>
+        <input type="text" id="from" placeholder="Enter Source Station">
+      </div>
+      <div>
+        <label for="to">To</label>
+        <input type="text" id="to" placeholder="Enter Destination Station">
+      </div>
+      <div>
+        <label for="date">Journey Date</label>
+        <input type="date" id="date">
+      </div>
+      <div>
+        <label for="class">Class</label>
+        <select id="class">
+          <option>All Classes</option>
+          <option>Sleeper (SL)</option>
+          <option>3rd AC (3A)</option>
+          <option>2nd AC (2A)</option>
+          <option>1st AC (1A)</option>
+        </select>
+      </div>
+      <div>
+        <label>&nbsp;</label>
+        <button type="submit" class="btn">Search</button>
+      </div>
+    </form>
+
+    <!-- Results -->
+    <div class="results">
+      <h2>Available Trains</h2>
+      <table>
+        <tr>
+          <th>Train</th>
+          <th>From</th>
+          <th>To</th>
+          <th>Departure</th>
+          <th>Arrival</th>
+          <th>Class</th>
+        </tr>
+        <tr>
+          <td>Rajdhani Express (12301)</td>
+          <td>NDLS</td>
+          <td>BCT</td>
+          <td>16:30</td>
+          <td>08:15</td>
+          <td>1A / 2A / 3A</td>
+        </tr>
+        <tr>
+          <td>Shatabdi Express (12025)</td>
+          <td>NDLS</td>
+          <td>CNB</td>
+          <td>06:00</td>
+          <td>11:00</td>
+          <td>CC / 2S</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

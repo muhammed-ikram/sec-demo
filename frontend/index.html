@@ -1,11 +1,202 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Registration</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      color: #333;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: #333;
+      color: white;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      margin-left: 15px;
+    }
+
+    header {
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 0 20px;
+    }
+    h1 {
+      margin: 0;
+    }
+
+    /* Card */
+    .card {
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    input, select, textarea {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .row-span-2 {
+      grid-column: span 2;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: #333;
+      color: white;
+    }
+    .btn-secondary {
+      background: #eee;
+      color: #333;
+    }
+
+    @media (max-width: 700px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .row-span-2 {
+        grid-column: auto;
+      }
+    }
+  </style>
+  <link rel="icon" type="image/png" href="favicon.png">
+
 </head>
 <body>
-    <h1>HELLOO</h1>
+  <nav class="navbar">
+    <div>CampusPortal</div>
+    <div>
+      <a href="#about">About</a>
+      <a href="#form">Register</a>
+      <a href="#help">Help</a>
+    </div>
+  </nav>
+
+  <header>
+    <h1>Student Registration</h1>
+    <p>Fill in your details to create your campus account.</p>
+  </header>
+
+  <section class="card" id="form">
+    <form>
+      <div class="form-grid">
+        <div class="field">
+          <label for="fname">First Name</label>
+          <input id="fname" type="text" required>
+        </div>
+
+        <div class="field">
+          <label for="lname">Last Name</label>
+          <input id="lname" type="text" required>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" required>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" type="tel">
+        </div>
+
+        <div class="field">
+          <label for="dob">Date of Birth</label>
+          <input id="dob" type="date" required>
+        </div>
+
+        <div class="field">
+          <label for="studentid">Student ID</label>
+          <input id="studentid" type="text" required>
+        </div>
+
+        <div class="field">
+          <label for="dept">Department</label>
+          <select id="dept" required>
+            <option value="" disabled selected>Select department</option>
+            <option>Computer Science</option>
+            <option>Information Technology</option>
+            <option>Mechanical</option>
+            <option>Civil</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="year">Year</label>
+          <select id="year" required>
+            <option value="" disabled selected>Select year</option>
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option>3rd Year</option>
+            <option>4th Year</option>
+          </select>
+        </div>
+
+        <div class="field row-span-2">
+          <label for="address">Address</label>
+          <textarea id="address"></textarea>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="reset" class="btn-secondary">Reset</button>
+        <button type="submit" class="btn-primary">Submit</button>
+      </div>
+    </form>
+  </section>
+
+  <footer style="max-width:800px;margin:20px auto;padding:0 20px;font-size:14px;color:#666">
+    <p id="about"><strong>About:</strong> This is a simple student registration form example.</p>
+    <p id="help"><strong>Help:</strong> Fill in all required fields and click Submit.</p>
+  </footer>
 </body>
 </html>
